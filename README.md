@@ -124,8 +124,11 @@ fetch and sockets blocked; MCP tools through the SDK client over the in-memory t
 no file writes, child processes or network during tool calls; no fixture or `.env` secret values in the real
 index; the metrics above.
 
-Not verified: Windows (scripts are written to be portable but were run on macOS only); a real AI client
-using the tools over stdio (only the in-memory transport was tested); pgvector (out of scope).
+Also checked once by hand: the server started as a child process answers the SDK's stdio client
+(tool list and a cited search result).
+
+Not verified: Windows (scripts are written to be portable but were run on macOS only); an AI client such
+as Claude Code actually choosing and calling these tools (that is Phase 5); pgvector (out of scope).
 
 ## Layout
 
