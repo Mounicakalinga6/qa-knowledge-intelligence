@@ -13,7 +13,9 @@
     "mcp": "node mcp-server/qaKnowledgeServer.js",
     "test": "playwright test",
     "report": "playwright show-report",
-    "setup:model": "node src/cli/setupModel.js"
+    "setup:model": "node src/cli/setupModel.js",
+    "calibrate": "node eval/calibrate.js",
+    "eval:baseline": "node eval/baseline.js"
   },
   "license": "UNLICENSED",
   "dependencies": {

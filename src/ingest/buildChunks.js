@@ -35,9 +35,11 @@ const MIN_VIEW_LENGTH = 30;
  * @param {import('./chunkers/index.js').RawChunk} c
  */
 function buildViews(c) {
-  const title = humanize(c.title);
-  // Note ids (REQ-ADMIN-SEARCH-01, BUG-001) are labels, not sentences.
-  const titleIsSentence = !c.noteId && title.split(/\s+/).length >= 4;
+  // Note ids (REQ-ADMIN-SEARCH-01, BUG-001) are labels, not sentences: strip the id and
+  // keep the rest only if it reads like a sentence ("BUG-002: Login error alert ... timed out").
+  const withoutId = c.noteId ? c.title.replace(c.noteId, '').replace(/^\s*[:\-–]\s*/, '') : c.title;
+  const title = humanize(withoutId);
+  const titleIsSentence = title.split(/\s+/).filter(Boolean).length >= 4;
   const comments = (c.views ?? []).filter((v) => v.length >= MIN_VIEW_LENGTH);
   return [...new Set([c.text, ...(titleIsSentence ? [title] : []), ...comments])];
 }
