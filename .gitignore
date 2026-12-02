@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Real knowledge index: rebuilt by `npm run ingest`
+data/
+
+# Downloaded embedding model cache
+models/
+
+# Playwright output
+test-results/
+playwright-report/
+
+# Secrets (none are used, but never commit them)
+.env
+.env.*
+
+# OS files
+.DS_Store
