@@ -4,7 +4,7 @@ import childProcess from 'node:child_process';
 import { test, expect } from '@playwright/test';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
-import { createServer, LIMITS } from '../mcp-server/qaKnowledgeServer.js';
+import { createServer, LIMITS } from '../mcp-server/qaRagServer.js';
 import { evidenceProblem, realCtx } from './helpers.js';
 
 const TOOLS = ['analyze_requirement', 'find_coverage_gaps', 'find_duplicate_tests', 'find_related_bugs', 'search_knowledge'];
@@ -13,7 +13,7 @@ const TOOLS = ['analyze_requirement', 'find_coverage_gaps', 'find_duplicate_test
 async function connect() {
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
   await createServer({ getContext: realCtx }).connect(serverTransport);
-  const client = new Client({ name: 'qa-knowledge-tests', version: '1.0.0' });
+  const client = new Client({ name: 'qa-rag-tests', version: '1.0.0' });
   await client.connect(clientTransport);
   return client;
 }

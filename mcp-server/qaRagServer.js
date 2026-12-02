@@ -1,5 +1,5 @@
 // @ts-check
-// Read-only MCP server over the QA knowledge index. Tools only read data/index.json and
+// Read-only MCP server over the QA RAG index. Tools only read data/index.json and
 // the cached embedding model: no file writes, no shell commands, no network.
 import { pathToFileURL } from 'node:url';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
@@ -31,7 +31,7 @@ export function createServer({ getContext } = {}) {
   let ctx;
   const context = () => (ctx ??= (getContext ?? loadContext)());
 
-  const server = new McpServer({ name: 'qa-knowledge', version: '0.1.0' });
+  const server = new McpServer({ name: 'qa-rag', version: '0.1.0' });
 
   server.registerTool(
     'search_knowledge',

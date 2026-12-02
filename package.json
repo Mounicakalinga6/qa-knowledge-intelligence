@@ -1,5 +1,5 @@
 {
-  "name": "qa-knowledge-intelligence",
+  "name": "qa-rag-mcp",
   "version": "0.1.0",
   "private": true,
   "description": "Local, offline retrieval over a Playwright test project, exposed as read-only MCP tools.",
@@ -10,7 +10,7 @@
   "scripts": {
     "ingest": "node src/cli/ingest.js",
     "search": "node src/cli/search.js",
-    "mcp": "node mcp-server/qaKnowledgeServer.js",
+    "mcp": "node mcp-server/qaRagServer.js",
     "test": "playwright test",
     "report": "playwright show-report",
     "setup:model": "node src/cli/setupModel.js",
