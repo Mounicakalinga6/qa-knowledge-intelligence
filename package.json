@@ -1,0 +1,27 @@
+{
+  "name": "qa-knowledge-intelligence",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local, offline retrieval over a Playwright test project, exposed as read-only MCP tools.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "ingest": "node src/cli/ingest.js",
+    "search": "node src/cli/search.js",
+    "mcp": "node mcp-server/qaKnowledgeServer.js",
+    "test": "playwright test",
+    "report": "playwright show-report"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "acorn": "8.19.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}

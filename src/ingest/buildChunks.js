@@ -1,0 +1,85 @@
+// @ts-check
+import fs from 'node:fs';
+import path from 'node:path';
+import { CHUNKERS } from './chunkers/index.js';
+import { listFiles, readLines, sliceLines } from '../util/files.js';
+
+/**
+ * A searchable unit of knowledge. `text` is what gets embedded; `snippet` is the
+ * raw source lines returned as evidence.
+ * @typedef {Object} Chunk
+ * @property {string} id         `${source}#L${startLine}-L${endLine}`
+ * @property {string} type
+ * @property {string} source     Path relative to its root, forward slashes.
+ * @property {'source' | 'local'} origin  Which root `source` is relative to.
+ * @property {string} module     File name without folder or extensions.
+ * @property {number} startLine
+ * @property {number} endLine
+ * @property {string} title
+ * @property {string} text
+ * @property {string} snippet
+ * @property {string} [noteId]
+ * @property {Record<string, any>} [meta]
+ */
+
+/** "mcp-project/tests/login.spec.js" → "login". @param {string} rel */
+export function moduleName(rel) {
+  return path.posix.basename(rel).replace(/\.[^.]+$/, '').replace(/\.(spec|plan)$/, '');
+}
+
+/**
+ * Reads every configured file and splits it into chunks. Pure apart from reading
+ * files: nothing is written.
+ * @param {import('../config.js').SourcesConfig} config
+ * @returns {{ chunks: Chunk[], files: { origin: string, source: string, chunks: number }[] }}
+ */
+export function buildChunks(config) {
+  /** @type {Chunk[]} */
+  const chunks = [];
+  /** @type {{ origin: string, source: string, chunks: number }[]} */
+  const files = [];
+
+  /** @type {[ 'source' | 'local', string, import('../config.js').SourceSpec[] ][]} */
+  const groups = [
+    ['source', config.sourceRoot, config.sources],
+    ['local', config.localRoot, config.localSources],
+  ];
+
+  for (const [origin, root, specs] of groups) {
+    for (const spec of specs) {
+      const chunker = CHUNKERS[spec.chunker];
+      if (!chunker) throw new Error(`Unknown chunker "${spec.chunker}" in config/sources.json`);
+
+      for (const rel of listFiles(root, spec.pattern, config.exclude)) {
+        const file = path.join(root, ...rel.split('/'));
+        const code = fs.readFileSync(file, 'utf8');
+        const lines = readLines(file);
+        const module = moduleName(rel);
+        let raw;
+        try {
+          raw = chunker(code, { module, type: spec.type, source: rel });
+        } catch (error) {
+          throw new Error(`Could not chunk ${rel}: ${error instanceof Error ? error.message : error}`);
+        }
+        for (const c of raw) {
+          chunks.push({
+            id: `${rel}#L${c.startLine}-L${c.endLine}`,
+            type: spec.type,
+            source: rel,
+            origin,
+            module,
+            startLine: c.startLine,
+            endLine: c.endLine,
+            title: c.title,
+            text: c.text,
+            snippet: sliceLines(lines, c.startLine, c.endLine),
+            ...(c.noteId ? { noteId: c.noteId } : {}),
+            ...(c.meta ? { meta: c.meta } : {}),
+          });
+        }
+        files.push({ origin, source: rel, chunks: raw.length });
+      }
+    }
+  }
+  return { chunks, files };
+}
