@@ -3,6 +3,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { CHUNKERS } from './chunkers/index.js';
 import { listFiles, readLines, sliceLines } from '../util/files.js';
+import { humanize } from './jsAst.js';
+
+/** Comment sentences shorter than this are too vague to embed on their own. */
+const MIN_VIEW_LENGTH = 30;
 
 /**
  * A searchable unit of knowledge. `text` is what gets embedded; `snippet` is the
@@ -19,8 +23,23 @@ import { listFiles, readLines, sliceLines } from '../util/files.js';
  * @property {string} text
  * @property {string} snippet
  * @property {string} [noteId]
+ * @property {string[]} views  Texts embedded for this chunk; its score is the best of them.
  * @property {Record<string, any>} [meta]
  */
+
+/**
+ * Texts embedded for a chunk: its full description, its title when the title reads like a
+ * sentence (4+ words), and each code comment long enough to say something on its own.
+ * Short titles such as "employee schema" are left out: as a separate vector they match
+ * almost any question that mentions those two words.
+ * @param {import('./chunkers/index.js').RawChunk} c
+ */
+function buildViews(c) {
+  const title = humanize(c.title);
+  const titleIsSentence = title.split(/\s+/).length >= 4;
+  const comments = (c.views ?? []).filter((v) => v.length >= MIN_VIEW_LENGTH);
+  return [...new Set([c.text, ...(titleIsSentence ? [title] : []), ...comments])];
+}
 
 /** "mcp-project/tests/login.spec.js" → "login". @param {string} rel */
 export function moduleName(rel) {
@@ -73,6 +92,7 @@ export function buildChunks(config) {
             title: c.title,
             text: c.text,
             snippet: sliceLines(lines, c.startLine, c.endLine),
+            views: buildViews(c),
             ...(c.noteId ? { noteId: c.noteId } : {}),
             ...(c.meta ? { meta: c.meta } : {}),
           });

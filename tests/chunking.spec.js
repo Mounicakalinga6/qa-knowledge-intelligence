@@ -72,7 +72,7 @@ test.describe('JavaScript chunkers', () => {
     const chunks = chunkPageObjects(code, { ...ctx, module: 'HomePage' });
     expect(chunks).toHaveLength(1);
     expect(chunks[0]).toMatchObject({ startLine: 4, endLine: 7, title: 'HomePage.open(name)' });
-    expect(chunks[0].text).toContain('page.goto');
+    expect(chunks[0].text).toContain('page goto'); // identifiers are embedded as words
   });
 
   test('top level: one chunk per declaration with its comment; imports skipped', () => {

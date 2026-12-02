@@ -85,6 +85,7 @@ export function chunkTests(code, ctx) {
         Steps: facts.calls,
         Values: facts.values,
       }),
+      views: facts.notes,
       meta: { describePath, generatedInLoop: Boolean(loop), assertions: facts.assertions },
     });
     return false; // a test body never defines another test

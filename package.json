@@ -12,7 +12,8 @@
     "search": "node src/cli/search.js",
     "mcp": "node mcp-server/qaKnowledgeServer.js",
     "test": "playwright test",
-    "report": "playwright show-report"
+    "report": "playwright show-report",
+    "setup:model": "node src/cli/setupModel.js"
   },
   "license": "UNLICENSED",
   "dependencies": {

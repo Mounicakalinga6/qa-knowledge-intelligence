@@ -12,6 +12,7 @@ import { chunkHistoryJsonl } from './history.js';
  * @property {string} title
  * @property {string} text       Normalized description that gets embedded.
  * @property {string} [noteId]   REQ-/BUG-/OBS- id for knowledge notes.
+ * @property {string[]} [views]  Extra sentences embedded separately (code comments).
  * @property {Record<string, any>} [meta]
  */
 

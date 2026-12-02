@@ -200,6 +200,26 @@ function containsMatcher(statement) {
 }
 
 /**
+ * Code identifiers as plain words, because the embedding model reads
+ * "getGeneratedEmployeeId" as one unknown token but understands
+ * "get generated employee id". Text that is not an identifier is returned unchanged.
+ * @param {string} text
+ */
+export function humanize(text) {
+  if (/\s/.test(text) || !/^[\w.$]+(\([^)]*\))?$/.test(text)) return text;
+  return text
+    .replace(/\([^)]*\)$/, '')
+    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+    .replace(/[._$]+/g, ' ')
+    .toLowerCase()
+    .trim();
+}
+
+/** Labels whose items are code identifiers, shown to the model as words. */
+const IDENTIFIER_PARTS = new Set(['Steps', 'Calls', 'Keys', 'Fields']);
+
+/**
  * Builds the normalized description that gets embedded. Labelled parts, most important first,
  * because the embedding model only reads roughly the first 256 tokens.
  * @param {string} heading
@@ -208,7 +228,10 @@ function containsMatcher(statement) {
 export function composeText(heading, parts) {
   const body = Object.entries(parts)
     .filter(([, items]) => items.length)
-    .map(([label, items]) => `${label}: ${items.join('; ')}.`)
+    .map(([label, items]) => {
+      const shown = IDENTIFIER_PARTS.has(label) ? [...new Set(items.map(humanize))] : items;
+      return `${label}: ${shown.join('; ')}.`;
+    })
     .join(' ');
   return collapse(`${heading} ${body}`);
 }

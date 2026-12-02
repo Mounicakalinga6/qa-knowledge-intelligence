@@ -10,5 +10,7 @@ export default defineConfig({
   fullyParallel: false,
   // The first embedding call loads the model from disk; give it room.
   timeout: 120_000,
+  // Rebuilds data/index.json if the sources changed since it was built.
+  globalSetup: './tests/global-setup.js',
   reporter: [['list'], ['html', { open: 'never' }]],
 });

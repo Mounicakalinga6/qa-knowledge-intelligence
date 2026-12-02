@@ -1,5 +1,5 @@
 // @ts-check
-import { parseModule, walk, startWithLeadingComments, describeRange, composeText } from '../jsAst.js';
+import { parseModule, walk, startWithLeadingComments, describeRange, composeText, humanize } from '../jsAst.js';
 
 /** @typedef {import('./index.js').RawChunk} RawChunk */
 
@@ -28,12 +28,13 @@ export function chunkPageObjects(code, ctx) {
         startLine,
         endLine,
         title: `${className}.${member.key.name}(${params})`,
-        text: composeText(`Page object method ${className}.${member.key.name}(${params}).`, {
+        text: composeText(`Page object method ${className}.${member.key.name}(${params}): ${humanize(className)}, ${humanize(member.key.name)}.`, {
           Notes: facts.notes,
           Steps: facts.calls,
           Checks: facts.checks,
           Values: facts.values,
         }),
+        views: facts.notes,
         meta: { className, method: member.key.name },
       });
     }
@@ -58,11 +59,12 @@ export function chunkWholeFile(code, ctx) {
     startLine: 1,
     endLine,
     title: ctx.module,
-    text: composeText(`Locator definitions in ${ctx.module}.`, {
+    text: composeText(`Locator definitions in ${ctx.module} (${humanize(ctx.module)}).`, {
       Notes: facts.notes,
       Keys: facts.keys,
       Selectors: facts.values,
     }),
+    views: facts.notes,
   }];
 }
 
@@ -100,12 +102,13 @@ export function chunkTopLevel(code, ctx) {
         startLine,
         endLine,
         title: name,
-        text: composeText(`${ctx.type === 'schema' ? 'API schema' : 'Configuration'} ${name} in ${ctx.module}.`, {
+        text: composeText(`${ctx.type === 'schema' ? 'API schema' : 'Configuration'} ${name} (${humanize(name)}) in ${ctx.module}.`, {
           Notes: facts.notes,
           Fields: facts.keys,
           Values: facts.values,
           Calls: facts.calls,
         }),
+        views: facts.notes,
       };
     });
 }
