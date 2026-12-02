@@ -75,13 +75,16 @@ npm run search -- "how do we avoid logging in before every test"
 npm test                            # 50 tests, no browser; HTML report: npm run report
 ```
 
-The source project path defaults to `../MCP_Project`; set `QA_SOURCE_ROOT` to point elsewhere.
-Tests rebuild the index automatically when the sources change.
+The source project is [mcp-playwright-project](https://github.com/Mounicakalinga6/mcp-playwright-project), cloned
+next to this one as `../MCP_Project` (the default); set `QA_SOURCE_ROOT` to point elsewhere.
+Tests rebuild the index automatically when the sources change. There is no CI job for this project yet:
+ingest and tests are run locally.
 
-To use the tools from an MCP client (Phase 5 registers it in the source project, after approval):
+To use the tools from an MCP client (Phase 5 registers it in the source project, after approval). Use an
+absolute path, because the client starts the server from its own project folder:
 
 ```json
-{ "mcpServers": { "qa-knowledge": { "command": "node", "args": ["mcp-server/qaKnowledgeServer.js"] } } }
+{ "mcpServers": { "qa-knowledge": { "command": "node", "args": ["/absolute/path/to/qa-knowledge-intelligence/mcp-server/qaKnowledgeServer.js"] } } }
 ```
 
 Maintenance: `npm run calibrate` recalibrates thresholds on the calibration half;
