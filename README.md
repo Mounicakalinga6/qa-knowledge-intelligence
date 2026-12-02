@@ -1,12 +1,19 @@
-# QA Knowledge Intelligence
+# QA RAG MCP
 
-A local, offline retrieval system (RAG without an LLM) over a Playwright test project, exposed to AI
-clients as five read-only MCP tools. Ask "which test covers X?", "is this new scenario already tested?",
+**RAG for a Playwright test suite.** The retrieval half of Retrieval-Augmented Generation (embeddings,
+vector search, calibrated relevance) runs locally over a Playwright test project and is served to AI agents
+as five read-only MCP tools. Ask "which test covers X?", "is this new scenario already tested?",
 "what's untested in this requirement?" or "have we seen this failure before?", and get answers that cite
 the exact source file and lines.
 
-The AI client is the language model. This project only retrieves evidence: no LLM API calls, no API keys,
-and after a one-time model download, no network.
+| RAG step | Here |
+|---|---|
+| **Retrieve** | This project: AST chunking, local embeddings, cosine top-k, relevance threshold |
+| **Augment** | MCP tools hand the evidence (file, lines, snippet) to the AI client |
+| **Generate** | The AI client (e.g. Claude Code) writes the answer from that evidence |
+
+No LLM API calls, no API keys, and after a one-time model download, no network.
+Used by the agents in [mcp-playwright-project](https://github.com/Mounicakalinga6/mcp-playwright-project).
 
 ## Why
 
@@ -33,7 +40,7 @@ answers. This system finds the real code and notes by meaning, returns them with
                            ▼
    src/retrieval ── search · analyze · coverage · duplicates · bugs   (thresholds: config/thresholds.json)
                            ▼
-   mcp-server/qaKnowledgeServer.js ── stdio MCP, Zod-validated, read-only ──►  AI client
+   mcp-server/qaRagServer.js ── stdio MCP, Zod-validated, read-only ──►  AI client
 ```
 
 - **Chunking by structure**: one chunk per `test()` block with its describe path (tests generated in a loop
@@ -84,7 +91,7 @@ To use the tools from an MCP client (Phase 5 registers it in the source project,
 absolute path, because the client starts the server from its own project folder:
 
 ```json
-{ "mcpServers": { "qa-knowledge": { "command": "node", "args": ["/absolute/path/to/qa-knowledge-intelligence/mcp-server/qaKnowledgeServer.js"] } } }
+{ "mcpServers": { "qa-rag": { "command": "node", "args": ["/absolute/path/to/qa-rag-mcp/mcp-server/qaRagServer.js"] } } }
 ```
 
 Maintenance: `npm run calibrate` recalibrates thresholds on the calibration half;
@@ -142,7 +149,7 @@ src/embeddings/  model loading, lock verification
 src/store/       JsonVectorStore
 src/retrieval/   the five tools
 src/eval/        golden set, evaluation, report
-mcp-server/      qaKnowledgeServer.js
+mcp-server/      qaRagServer.js
 knowledge/       requirement and bug notes (each cites file:line)
 eval/            golden-questions.json, calibrate.js, baseline.js
 test-fixtures/   synthetic library app (FIXTURE- ids), never in the real index
