@@ -1,0 +1,150 @@
+{
+  "description": "Golden questions for retrieval quality. Every expected answer was read from the real file and line range. A result counts as a hit when it is from the same file and its line range overlaps an expected range. Split is fixed by id: odd ids calibrate thresholds, even ids measure quality.",
+  "split": { "calibration": "odd ids", "evaluation": "even ids" },
+  "questions": [
+    {
+      "id": "Q01", "tool": "search_knowledge",
+      "question": "How do we make sure two API result pages don't overlap?",
+      "expected": [{ "file": "mcp-project/tests/api-employees-advanced.spec.js", "startLine": 23, "endLine": 39, "mustContain": "STABLE_SORT" }]
+    },
+    {
+      "id": "Q02", "tool": "search_knowledge",
+      "question": "Which test checks that the admin users API never exposes passwords?",
+      "expected": [{ "file": "mcp-project/tests/api-admin-users.spec.js", "startLine": 41, "endLine": 50, "mustContain": "password" }]
+    },
+    {
+      "id": "Q03", "tool": "search_knowledge",
+      "question": "What status code does the API return for an employee id that does not exist?",
+      "expected": [
+        { "file": "mcp-project/tests/api-employees-advanced.spec.js", "startLine": 92, "endLine": 97, "mustContain": "422" },
+        { "file": "mcp-project/utils/apiSchemas.js", "startLine": 59, "endLine": 66, "mustContain": "422" }
+      ]
+    },
+    {
+      "id": "Q04", "tool": "search_knowledge",
+      "question": "How does the suite avoid logging in before every test?",
+      "expected": [
+        { "file": "mcp-project/config/global-setup.js", "startLine": 10, "endLine": 21, "mustContain": "SESSION_MAX_AGE_MS" },
+        { "file": "mcp-project/config/global-setup.js", "startLine": 23, "endLine": 49, "mustContain": "storageState" }
+      ]
+    },
+    {
+      "id": "Q05", "tool": "search_knowledge",
+      "question": "Why are the admin form fields scoped to the form element?",
+      "expected": [{ "file": "mcp-project/locators/AdminUserLocators.js", "startLine": 4, "endLine": 6, "mustContain": "topbar" }]
+    },
+    {
+      "id": "Q06", "tool": "search_knowledge",
+      "question": "How does the test wait for the generated employee ID to load before reading it?",
+      "expected": [{ "file": "mcp-project/pages/PimPage.js", "startLine": 57, "endLine": 62, "mustContain": "not.toHaveValue" }]
+    },
+    {
+      "id": "Q07", "tool": "search_knowledge",
+      "question": "What error does the API return for an unknown admin user id?",
+      "expected": [
+        { "file": "mcp-project/utils/apiSchemas.js", "startLine": 68, "endLine": 74, "mustContain": "Record Not Found" },
+        { "file": "mcp-project/tests/api-admin-users.spec.js", "startLine": 35, "endLine": 39, "mustContain": "404" }
+      ]
+    },
+    {
+      "id": "Q08", "tool": "search_knowledge",
+      "question": "Which test proves that an anonymous request context really has no cookies?",
+      "expected": [{ "file": "mcp-project/tests/api-employees.spec.js", "startLine": 25, "endLine": 50, "mustContain": "storageState" }]
+    },
+    {
+      "id": "Q09", "tool": "analyze_requirement",
+      "question": "New requirement: admins can filter system users by account status, Enabled or Disabled.",
+      "expected": [
+        { "file": "mcp-project/tests/admin-user-search/filter-by-role.spec.js", "startLine": 7, "endLine": 27, "mustContain": "User Role" },
+        { "file": "mcp-project/pages/AdminUserPage.js", "startLine": 52, "endLine": 59, "mustContain": "selectDropdownOption" },
+        { "file": "mcp-project/specs/admin-user-search.plan.md", "startLine": 26, "endLine": 37, "mustContain": "User Role" }
+      ]
+    },
+    {
+      "id": "Q10", "tool": "analyze_requirement",
+      "question": "New requirement: the API must reject requests that use an expired session.",
+      "expected": [
+        { "file": "mcp-project/tests/api-employees-advanced.spec.js", "startLine": 117, "endLine": 126, "mustContain": "401" },
+        { "file": "mcp-project/tests/api-employees.spec.js", "startLine": 25, "endLine": 50, "mustContain": "401" },
+        { "file": "mcp-project/tests/api-admin-users.spec.js", "startLine": 52, "endLine": 60, "mustContain": "401" },
+        { "file": "knowledge/requirements/api-access.md", "startLine": 6, "endLine": 9, "mustContain": "401" }
+      ]
+    },
+    {
+      "id": "Q11", "tool": "analyze_requirement",
+      "question": "New requirement: the employee list API supports sorting by last name.",
+      "expected": [
+        { "file": "mcp-project/tests/api-employees-advanced.spec.js", "startLine": 41, "endLine": 54, "mustContain": "sortOrder" },
+        { "file": "mcp-project/tests/api-employees-advanced.spec.js", "startLine": 99, "endLine": 113, "mustContain": "sortField" }
+      ]
+    },
+    {
+      "id": "Q12", "tool": "analyze_requirement",
+      "question": "New requirement: show a validation message when the login username is left empty.",
+      "expected": [{ "file": "mcp-project/tests/login.spec.js", "startLine": 25, "endLine": 38, "mustContain": "Required" }]
+    },
+    {
+      "id": "Q13", "tool": "find_coverage_gaps",
+      "question": "REQ-ADMIN-SEARCH-01",
+      "expectedStatus": "covered",
+      "expected": [{ "file": "mcp-project/tests/admin-user-search/search-by-username.spec.js", "startLine": 7, "endLine": 26, "mustContain": "Admin" }]
+    },
+    {
+      "id": "Q14", "tool": "find_coverage_gaps",
+      "question": "REQ-ADMIN-SEARCH-06",
+      "expectedStatus": "uncovered",
+      "expected": [],
+      "why": "The plan expects an info toast (plan line 48), but search-no-results.spec.js deliberately asserts the inline text instead (its line 16 comment)."
+    },
+    {
+      "id": "Q15", "tool": "find_coverage_gaps",
+      "question": "REQ-ADMIN-SEARCH-02",
+      "expectedStatus": "weak",
+      "expected": [{ "file": "mcp-project/tests/admin-user-search/search-by-username.spec.js", "startLine": 7, "endLine": 26, "mustContain": "Admin" }],
+      "why": "The search test asserts username and role on the row, but not Employee Name or Status."
+    },
+    {
+      "id": "Q16", "tool": "find_coverage_gaps",
+      "question": "REQ-API-AUTH-01",
+      "expectedStatus": "covered",
+      "expected": [
+        { "file": "mcp-project/tests/api-employees.spec.js", "startLine": 25, "endLine": 50, "mustContain": "401" },
+        { "file": "mcp-project/tests/api-admin-users.spec.js", "startLine": 52, "endLine": 60, "mustContain": "401" }
+      ]
+    },
+    {
+      "id": "Q17", "tool": "find_duplicate_tests",
+      "question": "",
+      "expectedPairs": [[
+        { "file": "mcp-project/tests/api-employees.spec.js", "startLine": 5, "endLine": 23, "mustContain": "meta.total" },
+        { "file": "mcp-project/tests/api-employees-advanced.spec.js", "startLine": 15, "endLine": 21, "mustContain": "meta.total" }
+      ]],
+      "why": "Both call the employees list endpoint and assert a non-empty data array and meta.total."
+    },
+    {
+      "id": "Q18", "tool": "find_duplicate_tests",
+      "question": "Proposed test: add a new employee in PIM and check that an employee ID is generated.",
+      "expected": [{ "file": "mcp-project/tests/pim-addEmployee.spec.js", "startLine": 6, "endLine": 15, "mustContain": "getGeneratedEmployeeId" }]
+    },
+    {
+      "id": "Q19", "tool": "find_related_bugs",
+      "question": "The same employees show up on both page 1 and page 2 of the employee list.",
+      "expected": [{ "file": "knowledge/bugs/observed-issues.md", "startLine": 6, "endLine": 12, "mustContain": "PT_User 001" }]
+    },
+    {
+      "id": "Q20", "tool": "find_related_bugs",
+      "question": "A test timed out waiting for the login error message element to appear.",
+      "expected": [{ "file": "knowledge/bugs/observed-issues.md", "startLine": 14, "endLine": 20, "mustContain": "role=\"alert\"" }]
+    },
+    { "id": "Q21", "tool": "search_knowledge", "question": "How is payroll tax calculated for an employee?", "expectedStatus": "no_relevant_evidence", "expected": [] },
+    { "id": "Q22", "tool": "search_knowledge", "question": "Which test covers approving a leave request?", "expectedStatus": "no_relevant_evidence", "expected": [] },
+    { "id": "Q23", "tool": "search_knowledge", "question": "What does the GraphQL schema for employees look like?", "expectedStatus": "no_relevant_evidence", "expected": [] },
+    { "id": "Q24", "tool": "search_knowledge", "question": "Which test uploads an employee profile photo?", "expectedStatus": "no_relevant_evidence", "expected": [] },
+    { "id": "Q25", "tool": "search_knowledge", "question": "How are recruitment job vacancies created and published?", "expectedStatus": "no_relevant_evidence", "expected": [] },
+    { "id": "Q26", "tool": "search_knowledge", "question": "Which test checks timesheet approval by a supervisor?", "expectedStatus": "no_relevant_evidence", "expected": [] },
+    { "id": "Q27", "tool": "search_knowledge", "question": "How are push notifications on the mobile app tested?", "expectedStatus": "no_relevant_evidence", "expected": [] },
+    { "id": "Q28", "tool": "search_knowledge", "question": "What is the nightly database backup schedule?", "expectedStatus": "no_relevant_evidence", "expected": [] },
+    { "id": "Q29", "tool": "search_knowledge", "question": "How are performance review ratings validated?", "expectedStatus": "no_relevant_evidence", "expected": [] },
+    { "id": "Q30", "tool": "search_knowledge", "question": "What columns does the CSV report export contain?", "expectedStatus": "no_relevant_evidence", "expected": [] }
+  ]
+}

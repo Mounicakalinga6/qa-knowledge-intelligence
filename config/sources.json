@@ -1,0 +1,30 @@
+{
+  "sourceRoot": "../MCP_Project",
+  "sources": [
+    { "type": "test", "pattern": "mcp-project/tests/**/*.spec.js", "chunker": "tests" },
+    { "type": "page", "pattern": "mcp-project/pages/*.js", "chunker": "pageObjects" },
+    { "type": "locator", "pattern": "mcp-project/locators/*.js", "chunker": "wholeFile" },
+    { "type": "schema", "pattern": "mcp-project/utils/apiSchemas.js", "chunker": "topLevel" },
+    { "type": "config", "pattern": "mcp-project/config/global-setup.js", "chunker": "topLevel" },
+    { "type": "config", "pattern": "mcp-project/playwright.config.js", "chunker": "topLevel" },
+    { "type": "config", "pattern": "mcp-project/playwright.db.config.js", "chunker": "topLevel" },
+    { "type": "plan", "pattern": "mcp-project/specs/*.plan.md", "chunker": "markdownSections" },
+    { "type": "history", "pattern": "ci/history/test-history.jsonl", "chunker": "historyJsonl" }
+  ],
+  "localSources": [
+    { "type": "requirement", "pattern": "knowledge/requirements/*.md", "chunker": "requirementBullets" },
+    { "type": "bug", "pattern": "knowledge/bugs/*.md", "chunker": "noteSections" }
+  ],
+  "exclude": [
+    "**/.env",
+    "**/.env.*",
+    "**/.auth/**",
+    "**/node_modules/**",
+    "**/test-results/**",
+    "**/playwright-report/**",
+    "**/results/**",
+    "**/README.md",
+    "**/test-data/**",
+    "mcp-project/utils/env.js"
+  ]
+}

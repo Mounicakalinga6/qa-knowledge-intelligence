@@ -1,0 +1,29 @@
+{
+  "relevance": 0.502,
+  "duplicate": 0.755,
+  "coverage": {
+    "covered": 0.502,
+    "weak": 0.502
+  },
+  "relevanceCalibration": {
+    "method": "maximize calibration questions handled correctly (answerable: correct answer in top 3 and >= t; no-answer: best score < t)",
+    "questions": 12,
+    "handledCorrectly": 10,
+    "bestInterval": [
+      0.49,
+      0.515
+    ],
+    "misses": [
+      "Q05",
+      "Q09"
+    ],
+    "at": "2026-12-02T06:15:36.083Z"
+  },
+  "duplicateCalibration": {
+    "method": "highest threshold (rounded down to 0.005) that still returns every expected duplicate pair in the calibration half",
+    "pairScores": [
+      0.759
+    ]
+  },
+  "coverageNote": "covered and weak both equal relevance: weak is decided by requirement competition (see findCoverageGaps)."
+}
