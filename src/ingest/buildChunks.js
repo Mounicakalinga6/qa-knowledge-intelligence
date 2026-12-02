@@ -36,7 +36,8 @@ const MIN_VIEW_LENGTH = 30;
  */
 function buildViews(c) {
   const title = humanize(c.title);
-  const titleIsSentence = title.split(/\s+/).length >= 4;
+  // Note ids (REQ-ADMIN-SEARCH-01, BUG-001) are labels, not sentences.
+  const titleIsSentence = !c.noteId && title.split(/\s+/).length >= 4;
   const comments = (c.views ?? []).filter((v) => v.length >= MIN_VIEW_LENGTH);
   return [...new Set([c.text, ...(titleIsSentence ? [title] : []), ...comments])];
 }

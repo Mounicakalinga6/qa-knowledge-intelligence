@@ -86,7 +86,14 @@ export function chunkTests(code, ctx) {
         Values: facts.values,
       }),
       views: facts.notes,
-      meta: { describePath, generatedInLoop: Boolean(loop), assertions: facts.assertions },
+      meta: {
+        describePath,
+        generatedInLoop: Boolean(loop),
+        assertions: facts.assertions,
+        // What the test does and checks, without file or describe names: used to find
+        // duplicates, where shared context would make neighbouring tests look alike.
+        behaviour: composeText(`Test "${title}".`, { Steps: facts.calls, Checks: facts.checks, Values: facts.values }),
+      },
     });
     return false; // a test body never defines another test
   });
